@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/15 12:47:25 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/15 17:27:43 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,4 +34,9 @@ typedef struct s_stack_node
 */
 
 void					arg_check(int argc);
+t_stack_node			*create_node(void);
+void					del_node(t_stack_node **node);
+void					del_list(t_stack_node **node);
+void					del_split(int n, char **c);
+void					create_list(char *argv, t_stack_node **a);
 #endif // PUSH_SWAP_H

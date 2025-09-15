@@ -5,7 +5,7 @@ BNAME	=	checker
 CC	=	cc
 CFLAGS	=	-Wall -Wextra -Werror
 # Source files
-SRC	= src/push_swap.c	src/utils1.c
+SRC	= src/push_swap.c	src/utils1.c	src/utils2.c
 BSRC	= 
 # Object files
 OBJ	=	$(SRC:.c=.o)
