@@ -1,18 +1,21 @@
 # Name of the executable
-NAME	=	server
+NAME	=	push_swap
 BNAME	=	checker
 # Compiler and flags
 CC	=	cc
 CFLAGS	=	-Wall -Wextra -Werror
 # Source files
-SRC	= 
+SRC	= src/push_swap.c	src/utils1.c
 BSRC	= 
 # Object files
-SERVER_OBJ	=	$(SRC:.c=.o)
+OBJ	=	$(SRC:.c=.o)
 BOBJ	=	$(BSRC:.c=.o)
 # User-defined library
-LIBFT = libft/libft.a
-PRINTF	=	ft_printf/libftprintf.a
+LIBFT = lib/libft/libft.a
+PRINTF	=	lib/ft_printf/libftprintf.a
+# Directories in which the files are present
+LIBFT_DIR	=	lib/libft
+PRINTF_DIR	=	lib/ft_printf
 # Default rule
 all: $(NAME)
 # Linking the object files into the final executable
@@ -20,10 +23,10 @@ $(NAME):	$(OBJ)	$(PRINTF)	$(LIBFT)
 	$(CC)	$(CFLAGS)	-o	$(NAME)	$(OBJ)	$(LIBFT)	$(PRINTF)
 # Generating user-defined libft library
 $(LIBFT):
-	make	-C	libft
+	make	-C	$(LIBFT_DIR)
 # Generating user-defined libftprintf library
 $(PRINTF):
-	make	-C	ft_printf
+	make	-C	$(PRINTF_DIR)
 # Bonus rule
 bonus:	all	$(BNAME)
 # Linking the object files into the final executable
@@ -31,14 +34,14 @@ $(BNAME):	$(BOBJ)	$(PRINTF)	$(LIBFT)
 	$(CC)	$(CFLAGS)	-o	$(BNAME)	$(BOBJ)	$(LIBFT)	$(PRINTF)
 # Clean object files
 clean:
-	make	-C	libft	clean
-	make	-C	ft_printf clean
+	make	-C	$(LIBFT_DIR)	clean
+	make	-C	$(PRINTF_DIR) clean
 	rm	-f	$(OBJ)
 	rm	-f	$(BOBJ)
 # Clean everything (objects + executable)
 fclean: clean
-	make	-C	libft	fclean
-	make	-C	ft_printf	fclean
+	make	-C	$(LIBFT_DIR)	fclean
+	make	-C	$(PRINTF_DIR)	fclean
 	rm	-f	$(NAME)
 	rm	-f	$(BNAME)
 # Rebuild everything
