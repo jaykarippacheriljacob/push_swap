@@ -6,12 +6,16 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 20:15:09 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/15 20:30:41 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/15 20:36:03 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
+/*
+** Utility function to create a linked list if the arguments are passed as
+** separate numbers
+*/
 void	create_list2(char **argv, t_stack_node **a)
 {
 	int				i;
