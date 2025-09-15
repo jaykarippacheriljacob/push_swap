@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 12:38:54 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/15 16:37:50 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/15 20:24:37 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,19 @@
 
 /*
 ** Utility function to check if the number of arguments required for the
-** push swap are correct or not
+** push swap are correct or not and creates the linked list.
 */
-void	arg_check(int argc)
+void	parsing(int argc, char **argv, t_stack_node **a)
 {
 	if (argc == 1)
 		exit(1);
-	else if (argc != 2)
-	{
-		ft_printf("\033[31mError\033[0m\n");
-		exit(1);
-	}
+	else if (argc == 2)
+		create_list1(argv[1], a);
+	else
+		create_list2(argv, a);
+	ft_printf("\033[32mSuccess!\033[0m\n");
+	ft_printf("argv[0] = %s\n", argv[0]);
+	ft_printf("argv[1] = %s\n", argv[1]);
 }
 
 /*

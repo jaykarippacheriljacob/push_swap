@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 16:26:21 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/15 19:54:57 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/15 20:22:58 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 /*
 ** Helper function to free the split integers
 */
-void	del_split(int n, char **c)
+static void	del_split(int n, char **c)
 {
 	int	i;
 
@@ -28,9 +28,9 @@ void	del_split(int n, char **c)
 }
 
 /*
-** Helper function to count the number of words from the split
+** Utility function to count the number of words from the split
 */
-static int	count_split(char **c)
+int	count_split(char **c)
 {
 	int	i;
 
@@ -41,9 +41,9 @@ static int	count_split(char **c)
 }
 
 /*
-** Helper function to check if theword split is an integer or not
+** Utility function to check if theword split is an integer or not
 */
-static int	int_checker(char *n)
+int	int_checker(char *n)
 {
 	int	i;
 
@@ -64,7 +64,7 @@ static int	int_checker(char *n)
 }
 
 /*
-** Helper function to insert the information to the node
+** Utility function to insert the information to the node
 */
 void	node_info(int nbr, int idx, t_stack_node **nxt, t_stack_node **prev)
 {
