@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 16:26:21 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/15 17:59:52 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/15 19:54:57 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,19 +64,35 @@ static int	int_checker(char *n)
 }
 
 /*
+** Helper function to insert the information to the node
+*/
+void	node_info(int nbr, int idx, t_stack_node **nxt, t_stack_node **prev)
+{
+	(*nxt) = create_node();
+	(*nxt)->nbr = nbr;
+	(*nxt)->idx = idx;
+	(*nxt)->prev = *prev;
+	(*nxt)->nxt = NULL;
+	if ((*prev) != NULL)
+		(*prev)->nxt = *nxt;
+}
+
+/*
 ** Utility function for creating a list by parsing values in argv[1]
 */
-void	create_list(char *argv, t_stack_node **a)
+void	create_list1(char *argv, t_stack_node **a)
 {
-	int		i;
-	int		cnt;
-	char	**n;
+	int				i;
+	int				cnt;
+	char			**n;
+	t_stack_node	*nxt;
+	t_stack_node	*prev;
 
-	i = 0;
+	i = -1;
 	n = ft_split(argv, ' ');
 	cnt = count_split(n);
-	ft_printf("count = %d\n", cnt);
-	while ((i) < cnt)
+	prev = NULL;
+	while ((++i) < cnt)
 	{
 		if (int_checker(n[i]) == 0)
 		{
@@ -85,7 +101,10 @@ void	create_list(char *argv, t_stack_node **a)
 			ft_printf("\033[31mError\033[0m\n");
 			exit(1);
 		}
-		i++;
+		node_info(ft_atoi(n[i]), i, &nxt, &prev);
+		if (i == 0)
+			*a = nxt;
+		prev = nxt;
 	}
 	del_split(cnt, n);
 }
