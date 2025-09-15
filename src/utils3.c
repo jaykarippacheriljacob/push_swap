@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 20:15:09 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/15 21:02:07 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/15 21:06:47 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,4 +70,5 @@ void	print_linked_list(t_stack_node *node)
 		node = prev;
 		prev = NULL;
 	}
+	ft_printf("\033[32mSuccess!!\033[0m\n");
 }
