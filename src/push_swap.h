@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/15 20:24:07 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/15 20:48:10 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,4 +43,5 @@ void					node_info(int nbr, int idx, t_stack_node **nxt,
 							t_stack_node **prev);
 void					create_list1(char *argv, t_stack_node **a);
 void					create_list2(char **argv, t_stack_node **a);
+void					print_linked_list(t_stack_node *node);
 #endif // PUSH_SWAP_H

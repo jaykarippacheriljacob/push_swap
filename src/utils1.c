@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 12:38:54 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/15 20:24:37 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/15 20:52:02 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,8 +25,6 @@ void	parsing(int argc, char **argv, t_stack_node **a)
 	else
 		create_list2(argv, a);
 	ft_printf("\033[32mSuccess!\033[0m\n");
-	ft_printf("argv[0] = %s\n", argv[0]);
-	ft_printf("argv[1] = %s\n", argv[1]);
 }
 
 /*

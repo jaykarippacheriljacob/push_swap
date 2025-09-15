@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 20:15:09 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/15 20:36:03 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/15 21:02:07 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,5 +38,36 @@ void	create_list2(char **argv, t_stack_node **a)
 		if (i == 1)
 			*a = nxt;
 		prev = nxt;
+	}
+}
+
+/*
+** Utility function to print the numbers along with the index
+** from the linked list
+*/
+void	print_linked_list(t_stack_node *node)
+{
+	t_stack_node	*nxt;
+	t_stack_node	*prev;
+
+	ft_printf("\033[34mFoward print!!\033[0m\n");
+	while (node != NULL)
+	{
+		nxt = node->nxt;
+		ft_printf("Node[%d] = %d\n", node->idx, node->nbr);
+		if (nxt == NULL)
+			prev = node;
+		node = nxt;
+		nxt = NULL;
+	}
+	node = prev;
+	prev = NULL;
+	ft_printf("\033[34mBackward print!!\033[0m\n");
+	while (node != NULL)
+	{
+		prev = node->prev;
+		ft_printf("Node[%d] = %d\n", node->idx, node->nbr);
+		node = prev;
+		prev = NULL;
 	}
 }
