@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:02:25 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 16:49:49 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 18:48:40 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,9 @@ void	rb(t_stack_node **b)
 
 /*
 ** rr : ra and rb at the same time.
+** 1-> Save the value of the first node.
+** 2-> For current each node, copy the value from the next node.
+** 3-> At the end assign the saved value to the last node.
 */
 void	rr(t_stack_node **a, t_stack_node **b)
 {
@@ -94,8 +97,48 @@ void	rr(t_stack_node **a, t_stack_node **b)
 ** rra (reverse rotate a): Shift down all elements of stack a by 1.
 ** The last element becomes the first one.
 */
+void	rra(t_stack_node **a)
+{
+	int				tmp;
+	int				last;
+	t_stack_node	*temp;
+
+	if ((*a) == NULL || a == NULL || (*a)->nxt == NULL)
+		return ;
+	temp = (*a);
+	last = temp->nbr;
+	while (temp->nxt != NULL)
+	{
+		tmp = temp->nxt->nbr;
+		temp->nxt->nbr = last;
+		last = tmp;
+		temp = temp->nxt;
+	}
+	(*a)->nbr = last;
+	ft_printf("\033[33mrra\033[0m\n");
+}
 
 /*
 ** rrb (reverse rotate b): Shift down all elements of stack b by 1.
 ** The last element becomes the first one.
 */
+void	rrb(t_stack_node **b)
+{
+	int				tmp;
+	int				last;
+	t_stack_node	*temp;
+
+	if ((*b) == NULL || b == NULL || (*b)->nxt == NULL)
+		return ;
+	temp = (*b);
+	last = temp->nbr;
+	while (temp->nxt != NULL)
+	{
+		tmp = temp->nxt->nbr;
+		temp->nxt->nbr = last;
+		last = tmp;
+		temp = temp->nxt;
+	}
+	(*b)->nbr = last;
+	ft_printf("\033[33mrrb\033[0m\n");
+}
