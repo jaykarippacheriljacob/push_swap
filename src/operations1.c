@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 10:57:36 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 13:22:42 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 13:33:30 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,7 @@ void	sa(t_stack_node **a)
 {
 	int	temp;
 
-	if ((*a) == NULL)
-		return ;
-	if ((*a)->nxt == NULL)
+	if ((*a) == NULL || (*a)->nxt == NULL)
 		return ;
 	temp = (*a)->nbr;
 	(*a)->nbr = (*a)->nxt->nbr;
@@ -38,9 +36,7 @@ void	sb(t_stack_node **b)
 {
 	int	temp;
 
-	if ((*b) == NULL)
-		return ;
-	if ((*b)->nxt == NULL)
+	if ((*b) == NULL || (*b)->nxt == NULL)
 		return ;
 	temp = (*b)->nbr;
 	(*b)->nbr = (*b)->nxt->nbr;
@@ -51,6 +47,20 @@ void	sb(t_stack_node **b)
 /*
 ** ss : sa and sb at the same time
 */
+void	ss(t_stack_node **a, t_stack_node **b)
+{
+	int	temp;
+
+	if ((*a) == NULL || (*a)->nxt == NULL || (*b) == NULL || (*b)->nxt == NULL)
+		return ;
+	temp = (*a)->nbr;
+	(*a)->nbr = (*a)->nxt->nbr;
+	(*a)->nxt->nbr = temp;
+	temp = (*b)->nbr;
+	(*b)->nbr = (*b)->nxt->nbr;
+	(*b)->nxt->nbr = temp;
+	ft_printf("\033[33mss\033[0m\n");
+}
 
 /*
 ** pa (push a): Take the first element at the top of b and put it at
