@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 12:38:54 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/15 21:05:55 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 10:41:01 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,12 @@ void	parsing(int argc, char **argv, t_stack_node **a)
 		create_list1(argv[1], a);
 	else
 		create_list2(argv, a);
+	if (check_dup(*a))
+	{
+		ft_printf("\033[31mError\033[0m\n");
+		del_list(a);
+		exit(1);
+	}
 }
 
 /*
@@ -71,4 +77,25 @@ void	del_list(t_stack_node **node)
 		(*node) = nxt;
 		nxt = NULL;
 	}
+}
+
+/*
+** Utility function to check for any duplicate numbers present or not
+*/
+int	check_dup(t_stack_node *a)
+{
+	t_stack_node	*temp;
+
+	while (a != NULL)
+	{
+		temp = a->nxt;
+		while (temp != NULL)
+		{
+			if (a->nbr == temp->nbr)
+				return (1);
+			temp = temp->nxt;
+		}
+		a = a->nxt;
+	}
+	return (0);
 }
