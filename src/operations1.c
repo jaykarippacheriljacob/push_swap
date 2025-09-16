@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 10:57:36 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 12:49:17 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 13:22:42 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	sa(t_stack_node **a)
 	temp = (*a)->nbr;
 	(*a)->nbr = (*a)->nxt->nbr;
 	(*a)->nxt->nbr = temp;
-	ft_printf("sa\n");
+	ft_printf("\033[33msa\033[0m\n");
 }
 
 /*
@@ -45,7 +45,7 @@ void	sb(t_stack_node **b)
 	temp = (*b)->nbr;
 	(*b)->nbr = (*b)->nxt->nbr;
 	(*b)->nxt->nbr = temp;
-	ft_printf("sb\n");
+	ft_printf("\033[33msb\033[0m\n");
 }
 
 /*

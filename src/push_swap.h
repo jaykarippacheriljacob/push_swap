@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 12:52:29 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 13:14:19 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,4 +51,9 @@ void					print_linked_list(t_stack_node *node);
 
 void					sa(t_stack_node **a);
 void					sb(t_stack_node **b);
+/*
+** The Turk algorithm and its helper functions
+*/
+
+void					turk_algorithm(t_stack_node **a);
 #endif // PUSH_SWAP_H

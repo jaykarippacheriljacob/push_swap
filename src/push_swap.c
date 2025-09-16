@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:00:44 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 09:48:07 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 13:14:38 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,6 @@ int	main(int argc, char *argv[])
 	if (!a)
 		return (1);
 	print_linked_list(a);
+	turk_algorithm(&a);
 	del_list(&a);
 }
