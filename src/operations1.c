@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 10:57:36 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 11:05:03 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 12:49:17 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,11 +16,37 @@
 ** sa (swap a): Swap the first 2 elements at the top of stack a.
 ** Do nothing if there is only one element or none.
 */
+void	sa(t_stack_node **a)
+{
+	int	temp;
+
+	if ((*a) == NULL)
+		return ;
+	if ((*a)->nxt == NULL)
+		return ;
+	temp = (*a)->nbr;
+	(*a)->nbr = (*a)->nxt->nbr;
+	(*a)->nxt->nbr = temp;
+	ft_printf("sa\n");
+}
 
 /*
 ** sb (swap b): Swap the first 2 elements at the top of stack b.
 ** Do nothing if there is only one element or none.
 */
+void	sb(t_stack_node **b)
+{
+	int	temp;
+
+	if ((*b) == NULL)
+		return ;
+	if ((*b)->nxt == NULL)
+		return ;
+	temp = (*b)->nbr;
+	(*b)->nbr = (*b)->nxt->nbr;
+	(*b)->nxt->nbr = temp;
+	ft_printf("sb\n");
+}
 
 /*
 ** ss : sa and sb at the same time
