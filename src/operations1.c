@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 10:57:36 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 14:51:55 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 15:18:53 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,36 @@ void	ss(t_stack_node **a, t_stack_node **b)
 /*
 ** pa (push a): Take the first element at the top of b and put it at
 ** the top of a. Do nothing if b is empty.
+**1-> Copy the first node from 'a'
+**2-> Delete the node in 'b'
+**3-> Re-index 'a' & 'b'
 */
+void	pa(t_stack_node **a, t_stack_node **b)
+{
+	t_stack_node	*temp;
+
+	if ((*b) != NULL)
+	{
+		temp = (*b);
+		if ((*b)->nxt != NULL)
+		{
+			(*b) = (*b)->nxt;
+			(*b)->prev = NULL;
+		}
+		else
+			(*b) = NULL;
+		temp->nxt = NULL;
+	}
+	else
+		return ;
+	temp->nxt = (*a);
+	if ((*a) != NULL)
+		(*a)->prev = temp;
+	(*a) = temp;
+	sort_index(a);
+	sort_index(b);
+	ft_printf("\033[33mpa\033[0m\n");
+}
 
 /*
 ** pb (push b): Take the first element at the top of a and put it at
@@ -96,5 +125,7 @@ void	pb(t_stack_node **a, t_stack_node **b)
 	if ((*b) != NULL)
 		(*b)->prev = temp;
 	(*b) = temp;
+	sort_index(a);
+	sort_index(b);
 	ft_printf("\033[33mpb\033[0m\n");
 }
