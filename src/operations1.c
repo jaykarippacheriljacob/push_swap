@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 10:57:36 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 13:33:30 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 14:51:55 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,4 +70,31 @@ void	ss(t_stack_node **a, t_stack_node **b)
 /*
 ** pb (push b): Take the first element at the top of a and put it at
 ** the top of b. Do nothing if a is empty.
+** 1-> Copy the first node from 'b'
+** 2-> Delete the node in 'a'
+** 3-> Re-index 'a' & 'b'
 */
+void	pb(t_stack_node **a, t_stack_node **b)
+{
+	t_stack_node	*temp;
+
+	if ((*a) != NULL)
+	{
+		temp = (*a);
+		if ((*a)->nxt != NULL)
+		{
+			(*a) = (*a)->nxt;
+			(*a)->prev = NULL;
+		}
+		else
+			(*a) = NULL;
+		temp->nxt = NULL;
+	}
+	else
+		return ;
+	temp->nxt = (*b);
+	if ((*b) != NULL)
+		(*b)->prev = temp;
+	(*b) = temp;
+	ft_printf("\033[33mpb\033[0m\n");
+}
