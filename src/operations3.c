@@ -6,15 +6,63 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:15:11 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 15:11:27 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 19:02:21 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
 /*
-**  rrr : rra and rrb at the same time.
+** Static helper function for rrr due to limitation in the number of lines
 */
+static void	rrr_helper(t_stack_node **b)
+{
+	int				tmp;
+	int				last;
+	t_stack_node	*temp;
+
+	if ((*b) == NULL || b == NULL || (*b)->nxt == NULL)
+		return ;
+	temp = (*b);
+	last = temp->nbr;
+	while (temp->nxt != NULL)
+	{
+		tmp = temp->nxt->nbr;
+		temp->nxt->nbr = last;
+		last = tmp;
+		temp = temp->nxt;
+	}
+	(*b)->nbr = last;
+}
+
+/*
+** rrr : rra and rrb at the same time.
+** 1-> Save the value of the last node.
+** 2-> Shift each node's value down by one.
+** 3-> Assign the saved last value to the first node.
+*/
+void	rrr(t_stack_node **a, t_stack_node **b)
+{
+	int				tmp;
+	int				last;
+	t_stack_node	*temp;
+
+	if ((*a) == NULL || a == NULL || (*a)->nxt == NULL || (*b) == NULL
+		|| b == NULL || (*b)->nxt == NULL)
+		return ;
+	temp = (*a);
+	last = temp->nbr;
+	while (temp->nxt != NULL)
+	{
+		tmp = temp->nxt->nbr;
+		temp->nxt->nbr = last;
+		last = tmp;
+		temp = temp->nxt;
+	}
+	(*a)->nbr = last;
+	rrr_helper(b);
+	ft_printf("\033[33mrrr\033[0m\n");
+}
 
 /*
 ** Utility function to sort the index inside the linked list

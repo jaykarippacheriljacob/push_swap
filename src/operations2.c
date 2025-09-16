@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:02:25 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 18:48:40 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 19:02:13 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,9 @@ void	rr(t_stack_node **a, t_stack_node **b)
 /*
 ** rra (reverse rotate a): Shift down all elements of stack a by 1.
 ** The last element becomes the first one.
+** 1-> Save the value of the last node.
+** 2-> Shift each node's value down by one.
+** 3-> Assign the saved last value to the first node.
 */
 void	rra(t_stack_node **a)
 {
@@ -121,6 +124,9 @@ void	rra(t_stack_node **a)
 /*
 ** rrb (reverse rotate b): Shift down all elements of stack b by 1.
 ** The last element becomes the first one.
+** 1-> Save the value of the last node.
+** 2-> Shift each node's value down by one.
+** 3-> Assign the saved last value to the first node.
 */
 void	rrb(t_stack_node **b)
 {
