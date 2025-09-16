@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 11:02:25 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 11:03:54 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/16 16:49:49 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,81 @@
 
 /*
 ** ra (rotate a): Shift up all elements of stack a by 1.
-** The first element becomes the last one.
+** 1-> Save the value of the first node.
+** 2-> For current each node, copy the value from the next node.
+** 3-> At the end assign the saved value to the last node.
 */
+void	ra(t_stack_node **a)
+{
+	int				first;
+	t_stack_node	*temp;
+
+	if ((*a) == NULL || (*a)->nxt == NULL)
+		return ;
+	temp = (*a);
+	first = temp->nbr;
+	while (temp->nxt != NULL)
+	{
+		temp->nbr = temp->nxt->nbr;
+		temp = temp->nxt;
+	}
+	temp->nbr = first;
+	ft_printf("\033[33mra\033[0m\n");
+}
 
 /*
 ** rb (rotate b): Shift up all elements of stack b by 1.
 ** The first element becomes the last one.
+** 1-> Save the value of the first node.
+** 2-> For current each node, copy the value from the next node.
+** 3-> At the end assign the saved value to the last node.
 */
+void	rb(t_stack_node **b)
+{
+	int				first;
+	t_stack_node	*temp;
+
+	if ((*b) == NULL || (*b)->nxt == NULL)
+		return ;
+	temp = (*b);
+	first = temp->nbr;
+	while (temp->nxt != NULL)
+	{
+		temp->nbr = temp->nxt->nbr;
+		temp = temp->nxt;
+	}
+	temp->nbr = first;
+	ft_printf("\033[33mrb\033[0m\n");
+}
 
 /*
 ** rr : ra and rb at the same time.
 */
+void	rr(t_stack_node **a, t_stack_node **b)
+{
+	int				first;
+	t_stack_node	*temp;
+
+	if ((*a) == NULL || (*a)->nxt == NULL || (*b) == NULL || (*b)->nxt == NULL)
+		return ;
+	temp = (*a);
+	first = temp->nbr;
+	while (temp->nxt != NULL)
+	{
+		temp->nbr = temp->nxt->nbr;
+		temp = temp->nxt;
+	}
+	temp->nbr = first;
+	temp = (*b);
+	first = temp->nbr;
+	while (temp->nxt != NULL)
+	{
+		temp->nbr = temp->nxt->nbr;
+		temp = temp->nxt;
+	}
+	temp->nbr = first;
+	ft_printf("\033[33mrr\033[0m\n");
+}
 
 /*
 ** rra (reverse rotate a): Shift down all elements of stack a by 1.
