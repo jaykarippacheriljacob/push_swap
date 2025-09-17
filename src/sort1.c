@@ -1,0 +1,133 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort1.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/09/16 13:08:24 by jkarippa          #+#    #+#             */
+/*   Updated: 2025/09/17 11:05:30 by jkarippa         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+/*
+** Utility function to sort the entire stack 'a'
+*/
+void	sort(t_stack_node **a)
+{
+	if (count_nodes(*a) > 3)
+		return ;
+	if (count_nodes(*a) == 3)
+		sort_three(a);
+	if (count_nodes(*a) == 2)
+		sort_two(a);
+	if (count_nodes(*a) == 1 || count_nodes(*a) == 0)
+		return ;
+}
+
+/*
+** Utility function to sorting algorithm for 2 nodes
+*/
+void	sort_two(t_stack_node **a)
+{
+	int	first;
+	int	second;
+
+	if (!a || !(*a) || !(*a)->nxt)
+		return ;
+	first = (*a)->nbr;
+	second = (*a)->nxt->nbr;
+	if (second < first)
+		sa(a);
+}
+
+/*
+** Utility function to sorting algorithm for 3 nodes
+*/
+void	sort_three(t_stack_node **a)
+{
+	int	first;
+	int	second;
+	int	third;
+
+	if (!a || !(*a) || !(*a)->nxt || !(*a)->nxt->nxt)
+		return ;
+	first = (*a)->nbr;
+	second = (*a)->nxt->nbr;
+	third = (*a)->nxt->nxt->nbr;
+	if (first < second && second > third && first < third)
+	{
+		sa(a);
+		ra(a);
+	}
+	else if (first < second && second > third && first > third)
+		rra(a);
+	else if (first > second && second < third && first < third)
+		sa(a);
+	else if (first > second && second < third && first > third)
+		ra(a);
+	else if (first > second && second > third)
+	{
+		ra(a);
+		sa(a);
+	}
+}
+
+/*
+** Utility function with "Turk Algorithm"
+*/
+// void	turk_algorithm(t_stack_node **a)
+// {
+// 	t_stack_node	*b;
+
+// 	b = NULL;
+// 	ft_printf("--------------------------\n");
+// 	pa(a, &b);
+// 	print_linked_list(*a);
+// 	ft_printf("--------------------------\n");
+// 	pb(a, &b);
+// 	print_linked_list(b);
+// 	ft_printf("--------------------------\n");
+// 	pb(a, &b);
+// 	print_linked_list(b);
+// 	ft_printf("--------------------------\n");
+// 	pb(a, &b);
+// 	print_linked_list(b);
+// 	ft_printf("--------------------------\n");
+// 	rb(&b);
+// 	print_linked_list(b);
+// 	ft_printf("--------------------------\n");
+// 	rrb(&b);
+// 	print_linked_list(b);
+// 	ft_printf("--------------------------\n");
+// 	sa(a);
+// 	print_linked_list(*a);
+// 	ft_printf("--------------------------\n");
+// 	sb(&b);
+// 	print_linked_list(b);
+// 	ft_printf("--------------------------\n");
+// 	ss(a, &b);
+// 	print_linked_list(*a);
+// 	print_linked_list(b);
+// 	ft_printf("--------------------------\n");
+// 	rrr(a, &b);
+// 	print_linked_list(*a);
+// 	print_linked_list(b);
+// 	ft_printf("--------------------------\n");
+// 	rr(a, &b);
+// 	print_linked_list(*a);
+// 	print_linked_list(b);
+// 	ft_printf("--------------------------\n");
+// 	pa(a, &b);
+// 	print_linked_list(*a);
+// 	ft_printf("--------------------------\n");
+// 	ra(a);
+// 	print_linked_list(*a);
+// 	ft_printf("--------------------------\n");
+// 	rra(a);
+// 	print_linked_list(*a);
+// 	ft_printf("--------------------------\n");
+// 	del_list(&b);
+// }

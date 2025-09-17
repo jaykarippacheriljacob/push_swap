@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 18:59:28 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 10:02:49 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,5 +64,11 @@ void					sort_index(t_stack_node **list);
 ** The Turk algorithm and its helper functions
 */
 
-void					turk_algorithm(t_stack_node **a);
+void					sort(t_stack_node **a);
+void					sort_two(t_stack_node **a);
+void					sort_three(t_stack_node **a);
+// void					turk_algorithm(t_stack_node **a);
+int						biggest_node(t_stack_node *a);
+int						smallest_node(t_stack_node *a);
+int						count_nodes(t_stack_node *a);
 #endif // PUSH_SWAP_H
