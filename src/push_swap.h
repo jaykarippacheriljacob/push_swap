@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 10:02:49 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 11:55:25 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ typedef struct s_stack_node
 {
 	int					nbr;
 	int					idx;
+	int					cost;
 	struct s_stack_node	*prev;
 	struct s_stack_node	*nxt;
 }						t_stack_node;
@@ -67,7 +68,7 @@ void					sort_index(t_stack_node **list);
 void					sort(t_stack_node **a);
 void					sort_two(t_stack_node **a);
 void					sort_three(t_stack_node **a);
-// void					turk_algorithm(t_stack_node **a);
+void					turk_algorithm(t_stack_node **a, t_stack_node **b);
 int						biggest_node(t_stack_node *a);
 int						smallest_node(t_stack_node *a);
 int						count_nodes(t_stack_node *a);

@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 12:38:54 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/16 14:01:35 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 11:56:39 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ t_stack_node	*create_node(void)
 		return (NULL);
 	node->nbr = 0;
 	node->idx = 0;
+	node->cost = 0;
 	node->nxt = NULL;
 	node->prev = NULL;
 	return (node);
