@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 17:12:54 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 20:16:47 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,4 +77,7 @@ void					calc_cost(t_stack_node *a, t_stack_node *b, int size_a,
 t_stack_node			*biggest_node(t_stack_node *a);
 t_stack_node			*smallest_node(t_stack_node *a);
 int						count_nodes(t_stack_node *a);
+t_stack_node			*min_cost_node(t_stack_node *node);
+void					rotate_stack_anb(t_stack_node **a,
+							t_stack_node **b, int size_a, int size_b);
 #endif // PUSH_SWAP_H

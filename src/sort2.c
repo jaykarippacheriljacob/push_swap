@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 09:08:45 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 15:51:58 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 19:12:14 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,4 +83,21 @@ int	count_nodes(t_stack_node *a)
 		a = a->nxt;
 	}
 	return (count);
+}
+
+/*
+** Utility function to find the minimum cost node from the linked list
+*/
+t_stack_node	*min_cost_node(t_stack_node *node)
+{
+	t_stack_node	*cost;
+
+	cost = NULL;
+	while (node != NULL)
+	{
+		if (!cost || node->cost < cost->cost)
+			cost = node;
+		node = node->nxt;
+	}
+	return (cost);
 }
