@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 13:22:36 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 15:55:29 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 17:11:36 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	init_target(t_stack_node **a)
 ** Look for the smallest nb->nbr that is > na->nbr.
 ** If none is bigger, choose the maximum element in B.
 */
-void	target_nodea(t_stack_node **a, t_stack_node *b)
+void	target_node(t_stack_node **a, t_stack_node *b)
 {
 	t_stack_node	*nodea;
 	t_stack_node	*nodeb;
@@ -60,20 +60,36 @@ void	target_nodea(t_stack_node **a, t_stack_node *b)
 		nodea = nodea->nxt;
 	}
 }
-// find the difference and check which neighbor has to be on the top of stack
-// find the difference however if the abs is same then:
-// choose the + of (a-b), else first +
 
-void	calc_costa(void)
+/*
+** Utility function for the calculation of the cost for the push of a node in
+** the linked list.
+** Set the target node for each node.
+** Find cost = cost_own_stack + cost_neighbor_stack
+*/
+void	calc_cost(t_stack_node *a, t_stack_node *b, int size_a, int size_b)
 {
-}
-// set the target node for each node.
-// find cost = cost_own_stack + cost_neighbor_stack
+	t_stack_node	*node;
+	int				cost_own_stack;
+	int				cost_neighbor_stack;
+	int				median_a;
+	int				median_b;
 
-void	cost_own_stacka(void)
-{
-}
-
-void	cost_neighbor_stacka(void)
-{
+	median_a = (size_a + 1) / 2;
+	median_b = (size_b + 1) / 2;
+	node = a;
+	while (node != NULL)
+	{
+		node->cost = 0;
+		if (node->idx <= median_a)
+			cost_own_stack = node->idx;
+		else
+			cost_own_stack = size_a - node->idx;
+		if (node->target <= median_b)
+			cost_neighbor_stack = node->target;
+		else
+			cost_neighbor_stack = size_b - node->target;
+		node->cost = cost_own_stack + cost_neighbor_stack;
+		node = node->nxt;
+	}
 }

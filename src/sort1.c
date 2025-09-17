@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 13:08:24 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 12:00:36 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 16:34:32 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,6 +87,7 @@ void	turk_algorithm(t_stack_node **a, t_stack_node **b)
 {
 	while (count_nodes(*a) > 3)
 	{
+		target_node(a, b);
 		pb(a, b);
 	}
 	sort_three(a);
