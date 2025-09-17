@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 13:08:24 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 11:44:10 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 12:00:36 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,6 +90,11 @@ void	turk_algorithm(t_stack_node **a, t_stack_node **b)
 		pb(a, b);
 	}
 	sort_three(a);
+	while (count_nodes(*b) > 0)
+	{
+		pa(a, b);
+		ra(a);
+	}
 }
 // void	turk_algorithm(t_stack_node **a)
 // {

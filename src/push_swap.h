@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 11:55:25 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 13:08:20 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ typedef struct s_stack_node
 {
 	int					nbr;
 	int					idx;
+	int					target;
 	int					cost;
 	struct s_stack_node	*prev;
 	struct s_stack_node	*nxt;
