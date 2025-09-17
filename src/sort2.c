@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 09:08:45 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 09:45:28 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 15:51:58 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,25 +15,25 @@
 /*
 ** Utility function to return the largest node
 */
-int	biggest_node(t_stack_node *a)
+t_stack_node	*biggest_node(t_stack_node *a)
 {
-	int	big;
-	int	big_idx;
+	int				big;
+	t_stack_node	*big_idx;
 
 	if (a != NULL)
 	{
 		big = a->nbr;
-		big_idx = a->idx;
+		big_idx = a;
 		a = a->nxt;
 	}
 	else
-		return (-1);
+		return (NULL);
 	while (a != NULL)
 	{
 		if (a->nbr > big)
 		{
 			big = a->nbr;
-			big_idx = a->idx;
+			big_idx = a;
 		}
 		a = a->nxt;
 	}
@@ -43,25 +43,25 @@ int	biggest_node(t_stack_node *a)
 /*
 ** Utility function to return the smallest node
 */
-int	smallest_node(t_stack_node *a)
+t_stack_node	*smallest_node(t_stack_node *a)
 {
-	int	sml;
-	int	sml_idx;
+	int				sml;
+	t_stack_node	*sml_idx;
 
 	if (a != NULL)
 	{
 		sml = a->nbr;
-		sml_idx = a->idx;
+		sml_idx = a;
 		a = a->nxt;
 	}
 	else
-		return (-1);
+		return (NULL);
 	while (a != NULL)
 	{
 		if (a->nbr < sml)
 		{
 			sml = a->nbr;
-			sml_idx = a->idx;
+			sml_idx = a;
 		}
 		a = a->nxt;
 	}
