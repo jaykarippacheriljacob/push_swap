@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 18:52:12 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 20:24:06 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/18 19:57:21 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -123,7 +123,7 @@ void	rotate_stack_anb(t_stack_node **a, t_stack_node **b, int size_a,
 	median_a = (size_a + 1) / 2;
 	median_b = (size_b + 1) / 2;
 	cost = min_cost_node(*a);
-	if (cost->idx < median_a && cost->target < median_b)
+	if (cost->idx <= median_a && cost->target <= median_b)
 		rr_ra_or_rb(a, b, cost);
 	else if (cost->idx > median_a && cost->target > median_b)
 	{
@@ -131,12 +131,12 @@ void	rotate_stack_anb(t_stack_node **a, t_stack_node **b, int size_a,
 		cost->idx = size_a - cost->idx;
 		rrr_rra_or_rrb(a, b, cost);
 	}
-	else if (cost->idx < median_a && cost->target > median_b)
+	else if (cost->idx <= median_a && cost->target > median_b)
 	{
 		cost->target = size_b - cost->target;
 		ra_and_rrb(a, b, cost);
 	}
-	else if (cost->idx > median_a && cost->target < median_b)
+	else if (cost->idx > median_a && cost->target <= median_b)
 	{
 		cost->idx = size_a - cost->idx;
 		rra_and_rb(a, b, cost);

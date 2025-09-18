@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 13:08:24 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/18 10:01:14 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/18 17:52:48 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,15 +99,25 @@ void	turk_algorithm(t_stack_node **a, t_stack_node **b)
 		pb(a, b);
 	}
 	sort_three(a);
-	ft_printf("----------------------------\n");
-	ft_printf("stack B\n");
-	ft_printf("----------------------------\n");
-	print_linked_list(*b);
-	ft_printf("----------------------------\n");
-	ft_printf("stack A\n");
-	ft_printf("----------------------------\n");
-	print_linked_list(*a);
-	ft_printf("----------------------------\n");
+	// while (count_nodes(*b) > 0)
+	// {
+	// 	if (i++ > 1)
+	// 	{
+	// 		target_node(b, *a);
+	// 		calc_cost(*b, count_nodes(*b), count_nodes(*a));
+	// 		rotate_stack_anb(b, a, count_nodes(*b), count_nodes(*a));
+	// 	}
+	// 	pa(a, b);
+	// }
+	// ft_printf("----------------------------\n");
+	// ft_printf("stack B\n");
+	// ft_printf("----------------------------\n");
+	// print_linked_list(*b);
+	// ft_printf("----------------------------\n");
+	// ft_printf("stack A\n");
+	// ft_printf("----------------------------\n");
+	// print_linked_list(*a);
+	// ft_printf("----------------------------\n");
 }
 // void	turk_algorithm(t_stack_node **a)
 // {

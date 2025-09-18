@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 13:22:36 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 20:24:53 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/18 19:57:33 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,8 +70,6 @@ void	target_node(t_stack_node **a, t_stack_node *b)
 void	calc_cost(t_stack_node *a, int size_a, int size_b)
 {
 	t_stack_node	*node;
-	int				cost_own_stack;
-	int				cost_neighbor_stack;
 	int				median_a;
 	int				median_b;
 
@@ -81,15 +79,26 @@ void	calc_cost(t_stack_node *a, int size_a, int size_b)
 	while (node != NULL)
 	{
 		node->cost = 0;
-		if (node->idx <= median_a)
-			cost_own_stack = node->idx;
-		else
-			cost_own_stack = size_a - node->idx;
-		if (node->target <= median_b)
-			cost_neighbor_stack = node->target;
-		else
-			cost_neighbor_stack = size_b - node->target;
-		node->cost = cost_own_stack + cost_neighbor_stack;
+		if (node->idx <= median_a && node->target <= median_b)
+		{
+			if (node->idx < node->target)
+				node->cost = node->idx + (node->target - node->idx);
+			else
+				node->cost = node->idx + (node->idx - node->target);
+		}
+		else if (node->idx > median_a && node->target > median_b)
+		{
+			if (node->idx < node->target)
+				node->cost = (size_a - node->idx) + ((size_b - node->target)
+						- (size_a - node->idx));
+			else
+				node->cost = (size_a - node->idx) + ((size_a - node->idx)
+						- (size_b - node->target));
+		}
+		else if (node->idx <= median_a && node->target > median_b)
+			node->cost = node->idx + (size_b - node->target);
+		else if (node->idx > median_a && node->target <= median_b)
+			node->cost = (size_a - node->idx) + node->target;
 		node = node->nxt;
 	}
 }
