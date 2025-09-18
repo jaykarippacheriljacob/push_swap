@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 13:08:24 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 17:59:19 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/18 10:01:14 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,19 +85,29 @@ void	sort_three(t_stack_node **a)
 */
 void	turk_algorithm(t_stack_node **a, t_stack_node **b)
 {
+	int	i;
+
+	i = 0;
 	while (count_nodes(*a) > 3)
 	{
-		target_node(a, b);
-		calc_cost(a, b, count_nodes(a), count_nodes(b));
-		rotate_stack_anb(a, b, count_nodes(a), count_nodes(b));
+		if (i++ > 1)
+		{
+			target_node(a, *b);
+			calc_cost(*a, count_nodes(*a), count_nodes(*b));
+			rotate_stack_anb(a, b, count_nodes(*a), count_nodes(*b));
+		}
 		pb(a, b);
 	}
 	sort_three(a);
-	while (count_nodes(*b) > 0)
-	{
-		pa(a, b);
-		ra(a);
-	}
+	ft_printf("----------------------------\n");
+	ft_printf("stack B\n");
+	ft_printf("----------------------------\n");
+	print_linked_list(*b);
+	ft_printf("----------------------------\n");
+	ft_printf("stack A\n");
+	ft_printf("----------------------------\n");
+	print_linked_list(*a);
+	ft_printf("----------------------------\n");
 }
 // void	turk_algorithm(t_stack_node **a)
 // {

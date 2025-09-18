@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 20:16:47 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 20:25:04 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,7 +72,7 @@ void					sort_three(t_stack_node **a);
 void					turk_algorithm(t_stack_node **a, t_stack_node **b);
 void					init_target(t_stack_node **a);
 void					target_node(t_stack_node **a, t_stack_node *b);
-void					calc_cost(t_stack_node *a, t_stack_node *b, int size_a,
+void					calc_cost(t_stack_node *a, int size_a,
 							int size_b);
 t_stack_node			*biggest_node(t_stack_node *a);
 t_stack_node			*smallest_node(t_stack_node *a);

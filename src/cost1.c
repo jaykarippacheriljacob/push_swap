@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 13:22:36 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 17:11:36 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/17 20:24:53 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ void	target_node(t_stack_node **a, t_stack_node *b)
 ** Set the target node for each node.
 ** Find cost = cost_own_stack + cost_neighbor_stack
 */
-void	calc_cost(t_stack_node *a, t_stack_node *b, int size_a, int size_b)
+void	calc_cost(t_stack_node *a, int size_a, int size_b)
 {
 	t_stack_node	*node;
 	int				cost_own_stack;
