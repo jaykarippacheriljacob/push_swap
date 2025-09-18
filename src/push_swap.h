@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/17 20:25:04 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/18 22:35:14 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,12 +72,14 @@ void					sort_three(t_stack_node **a);
 void					turk_algorithm(t_stack_node **a, t_stack_node **b);
 void					init_target(t_stack_node **a);
 void					target_node(t_stack_node **a, t_stack_node *b);
-void					calc_cost(t_stack_node *a, int size_a,
-							int size_b);
+void					calc_cost(t_stack_node *a, int size_a, int size_b);
 t_stack_node			*biggest_node(t_stack_node *a);
 t_stack_node			*smallest_node(t_stack_node *a);
 int						count_nodes(t_stack_node *a);
 t_stack_node			*min_cost_node(t_stack_node *node);
-void					rotate_stack_anb(t_stack_node **a,
-							t_stack_node **b, int size_a, int size_b);
+void					rotate_stack_anb(t_stack_node **a, t_stack_node **b,
+							int size_a, int size_b);
+void					rotate_stack_a4b(t_stack_node **a, t_stack_node **b,
+							int size_a, int size_b);
+void					rot_a(t_stack_node **a, int idx, int sizea);
 #endif // PUSH_SWAP_H

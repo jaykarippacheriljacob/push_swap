@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/16 13:08:24 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/18 20:32:46 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/18 22:34:49 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,9 @@ void	sort_three(t_stack_node **a)
 */
 void	turk_algorithm(t_stack_node **a, t_stack_node **b)
 {
-	int	i;
+	int				i;
+	int				idx;
+	t_stack_node	*sml_node;
 
 	i = 0;
 	while (count_nodes(*a) > 3)
@@ -99,6 +101,14 @@ void	turk_algorithm(t_stack_node **a, t_stack_node **b)
 		pb(a, b);
 	}
 	sort_three(a);
+	while ((*b))
+	{
+		rotate_stack_a4b(a, b, count_nodes(*a), count_nodes(*b));
+		pa(a, b);
+	}
+	sml_node = smallest_node(*a);
+	idx = sml_node->idx;
+	rot_a(a, idx, count_nodes(*a));
 }
 // 	while (count_nodes(*b) > 0)
 // 	{
