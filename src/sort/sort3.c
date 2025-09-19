@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 18:52:12 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/19 15:18:32 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/20 00:15:16 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,20 @@ static void	rb_or_rrb(t_stack_node **b, int dir)
 }
 
 /*
+** Helper funciton for the rotate_stack_anb() to reduce the number of lines
+*/
+static void	sub_rotate_stack_anb(int cost[2], int dir[2], t_stack_node **a,
+		t_stack_node **b)
+{
+	while ((cost[0])-- > 0 && (cost[1])-- > 0 && dir[0] == dir[1])
+		rr_or_rrr(a, b, dir[0]);
+	while (cost[0]-- > 0)
+		ra_or_rra(a, dir[0]);
+	while (cost[1]-- > 0)
+		rb_or_rrb(b, dir[1]);
+}
+
+/*
 ** Utility function to rotate the stacks A and B based on the target and
 ** cost calulations done prior.
 */
@@ -73,16 +87,7 @@ void	rotate_stack_anb(t_stack_node **a, t_stack_node **b, int size_a,
 		cost[1] = size_b - node->target;
 		dir[1] = -1;
 	}
-	while (cost[0] > 0 && cost[1] > 0 && dir[0] == dir[1])
-	{
-		rr_or_rrr(a, b, dir[0]);
-		cost[0]--;
-		cost[1]--;
-	}
-	while (cost[0]-- > 0)
-		ra_or_rra(a, dir[0]);
-	while (cost[1]-- > 0)
-		rb_or_rrb(b, dir[1]);
+	sub_rotate_stack_anb(cost, dir, a, b);
 }
 
 // /*

@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/19 10:19:53 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/20 00:14:50 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,10 @@ typedef struct s_stack_node
 */
 
 void					parsing(int argc, char **argv, t_stack_node **a);
-int						check_dup(t_stack_node *a);
 t_stack_node			*create_node(void);
 void					del_node(t_stack_node **node);
 void					del_list(t_stack_node **node);
+int						check_dup(t_stack_node *a);
 int						count_split(char **c);
 int						int_checker(char *n);
 void					node_info(int nbr, int idx, t_stack_node **nxt,
@@ -63,7 +63,7 @@ void					rrb(t_stack_node **b);
 void					rrr(t_stack_node **a, t_stack_node **b);
 void					sort_index(t_stack_node **list);
 /*
-** The Turk algorithm and its helper functions
+** The Sorting, Turk algorithm and its utility functions
 */
 
 void					sort(t_stack_node **a);

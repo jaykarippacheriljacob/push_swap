@@ -1,19 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   checker.h                                          :+:      :+:    :+:   */
+/*   checker_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/09/19 16:47:40 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/19 17:36:06 by jkarippa         ###   ########.fr       */
+/*   Created: 2025/09/19 16:50:17 by jkarippa          #+#    #+#             */
+/*   Updated: 2025/09/19 23:19:02 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef CHECKER_H
-# define CHECKER_H
+#include "checker_bonus.h"
 
-# include "../../lib/getnextline/get_next_line.h"
-# include "../sort/push_swap.h"
+int	main(int argc, char **argv)
+{
+	t_stack_node	*a;
+	int				stat;
 
-#endif // CHECHER_H
+	a = NULL;
+	parsing(argc, argv, &a);
+	if (!a)
+		return (1);
+	read_n_sort(&a);
+	stat = check_ascend(a);
+	if (stat == 1)
+		ft_printf("\033[32mOK\033[0m\n");
+	else
+		ft_printf("\033[31mKO\033[0m\n");
+	del_list(&a);
+	return (0);
+}
