@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/19 16:50:17 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/19 23:19:02 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/20 01:35:27 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,18 @@ int	main(int argc, char **argv)
 {
 	t_stack_node	*a;
 	int				stat;
+	int				i;
 
 	a = NULL;
+	i = 1;
+	while (argv[i])
+	{
+		if (ft_strlen(argv[i++]) == 0)
+		{
+			ft_printf("\033[31mError\033[0m\n");
+			exit(1);
+		}
+	}
 	parsing(argc, argv, &a);
 	if (!a)
 		return (1);
