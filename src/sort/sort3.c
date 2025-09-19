@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 18:52:12 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/19 12:04:47 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/19 12:33:01 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,21 +59,17 @@ void	rotate_stack_anb(t_stack_node **a, t_stack_node **b, int size_a,
 	int				dir_b;
 
 	node = min_cost_node(*a);
+	dir_a = 1;
+	dir_b = 1;
 	if (node->idx <= size_a / 2)
-	{
 		cost_a = node->idx;
-		dir_a = 1;
-	}
 	else
 	{
 		cost_a = size_a - node->idx;
 		dir_a = -1;
 	}
 	if (node->target <= size_b / 2)
-	{
 		cost_b = node->target;
-		dir_b = 1;
-	}
 	else
 	{
 		cost_b = size_b - node->target;
