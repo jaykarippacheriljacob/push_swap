@@ -6,11 +6,44 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 18:52:12 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/19 11:53:10 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/19 12:04:47 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+/*
+** Helper function to choose the operator rr or rrr based on the dir
+*/
+static void	rr_or_rrr(t_stack_node **a, t_stack_node **b, int dir)
+{
+	if (dir == 1)
+		rr(a, b);
+	else
+		rrr(a, b);
+}
+
+/*
+** Helper function to choose the operator ra or rra based on the dir
+*/
+static void	ra_or_rra(t_stack_node **a, int dir)
+{
+	if (dir == 1)
+		ra(a);
+	else
+		rra(a);
+}
+
+/*
+** Helper function to choose the operator rb or rrb based on the dir
+*/
+static void	rb_or_rrb(t_stack_node **b, int dir)
+{
+	if (dir == 1)
+		rb(b);
+	else
+		rrb(b);
+}
 
 /*
 ** Utility function to rotate the stacks A and B based on the target and
@@ -48,27 +81,14 @@ void	rotate_stack_anb(t_stack_node **a, t_stack_node **b, int size_a,
 	}
 	while (cost_a > 0 && cost_b > 0 && dir_a == dir_b)
 	{
-		if (dir_a == 1)
-			rr(a, b);
-		else
-			rrr(a, b);
+		rr_or_rrr(a, b, dir_a);
 		cost_a--;
 		cost_b--;
 	}
 	while (cost_a-- > 0)
-	{
-		if (dir_a == 1)
-			ra(a);
-		else
-			rra(a);
-	}
+		ra_or_rra(a, dir_a);
 	while (cost_b-- > 0)
-	{
-		if (dir_b == 1)
-			rb(b);
-		else
-			rrb(b);
-	}
+		rb_or_rrb(b, dir_b);
 }
 
 // /*
