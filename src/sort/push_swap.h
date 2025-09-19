@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/18 22:35:14 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/19 10:19:53 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@
 /*
 ** Defining the user-defined libraries
 */
-# include "../lib/ft_printf/ft_printf.h"
-# include "../lib/libft/libft.h"
+# include "../../lib/ft_printf/ft_printf.h"
+# include "../../lib/libft/libft.h"
 /*
 ** Defining the node structure
 */

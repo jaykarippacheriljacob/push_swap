@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 13:22:36 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/18 21:11:38 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/19 10:13:44 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,38 +111,3 @@ void	calc_cost(t_stack_node *a, int size_a, int size_b)
 		node = node->nxt;
 	}
 }
-// void	calc_cost(t_stack_node *a, int size_a, int size_b)
-// {
-// 	t_stack_node	*node;
-// 	int				median_a;
-// 	int				median_b;
-
-// 	median_a = (size_a + 1) / 2;
-// 	median_b = (size_b + 1) / 2;
-// 	node = a;
-// 	while (node != NULL)
-// 	{
-// 		node->cost = 0;
-// 		if (node->idx <= median_a && node->target <= median_b)
-// 		{
-// 			if (node->idx < node->target)
-// 				node->cost = node->idx + (node->target - node->idx);
-// 			else
-// 				node->cost = node->idx + (node->idx - node->target);
-// 		}
-// 		else if (node->idx > median_a && node->target > median_b)
-// 		{
-// 			if (node->idx < node->target)
-// 				node->cost = (size_a - node->idx) + ((size_b - node->target)
-// 						- (size_a - node->idx));
-// 			else
-// 				node->cost = (size_a - node->idx) + ((size_a - node->idx)
-// 						- (size_b - node->target));
-// 		}
-// 		else if (node->idx <= median_a && node->target > median_b)
-// 			node->cost = node->idx + (size_b - node->target);
-// 		else if (node->idx > median_a && node->target <= median_b)
-// 			node->cost = (size_a - node->idx) + node->target;
-// 		node = node->nxt;
-// 	}
-// }

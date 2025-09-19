@@ -5,10 +5,10 @@ BNAME	=	checker
 CC	=	cc
 CFLAGS	=	-Wall -Wextra -Werror
 # Source files
-SRC	=	src/push_swap.c	src/parse1.c	src/parse2.c	\
-		src/parse3.c	src/operations1.c	src/operations2.c	\
-		src/operations3.c	src/sort1.c	src/sort2.c	\
-		src/sort3.c	src/sort4.c	src/cost1.c
+SRC	=	src/sort/push_swap.c	src/sort/parse1.c	src/sort/parse2.c	\
+		src/sort/parse3.c	src/sort/operations1.c	src/sort/operations2.c	\
+		src/sort/operations3.c	src/sort/sort1.c	src/sort/sort2.c	\
+		src/sort/sort3.c	src/sort/sort4.c	src/sort/cost.c
 BSRC	= 
 # Object files
 OBJ	=	$(SRC:.c=.o)
