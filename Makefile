@@ -9,7 +9,10 @@ SRC	=	src/sort/push_swap.c	src/sort/parse1.c	src/sort/parse2.c	\
 		src/sort/parse3.c	src/sort/operations1.c	src/sort/operations2.c	\
 		src/sort/operations3.c	src/sort/sort1.c	src/sort/sort2.c	\
 		src/sort/sort3.c	src/sort/sort4.c	src/sort/cost.c
-BSRC	= 
+BSRC	= src/check/checker.c	src/sort/parse1.c	src/sort/parse2.c	\
+		src/sort/parse3.c	src/sort/operations1.c	src/sort/operations2.c	\
+		src/sort/operations3.c	src/sort/sort1.c	src/sort/sort2.c	\
+		src/sort/sort3.c	src/sort/sort4.c	src/sort/cost.c
 # Object files
 OBJ	=	$(SRC:.c=.o)
 BOBJ	=	$(BSRC:.c=.o)

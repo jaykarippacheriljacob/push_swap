@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:00:44 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/18 20:36:53 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/19 16:53:18 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ int	main(int argc, char *argv[])
 		return (1);
 	sort(&a);
 	del_list(&a);
+	return (0);
 }
 // 	ft_printf("-------------Before-------------\n");
 // 	print_linked_list(a);
