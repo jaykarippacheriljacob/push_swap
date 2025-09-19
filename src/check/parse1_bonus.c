@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 12:38:54 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/19 23:22:45 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/20 01:22:22 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,24 @@
 */
 void	parsing(int argc, char **argv, t_stack_node **a)
 {
+	char	*arg;
+	char	*temp;
+	int		i;
+
 	if (argc == 1)
 		exit(1);
-	else if (argc == 2)
-		create_list1(argv[1], a);
-	else
-		create_list2(argv, a);
+	i = 1;
+	arg = ft_strdup("");
+	while (argv[i])
+	{
+		temp = ft_strjoin(arg, argv[i]);
+		free(arg);
+		arg = ft_strjoin(temp, " ");
+		free(temp);
+		i++;
+	}
+	create_list1(arg, a);
+	free(arg);
 	if (check_dup(*a))
 	{
 		ft_printf("\033[31mError\033[0m\n");
