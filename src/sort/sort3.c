@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 18:52:12 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/18 19:57:21 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/19 10:42:27 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 */
 static void	rr_ra_or_rb(t_stack_node **a, t_stack_node **b, t_stack_node *cost)
 {
-	while (cost->idx != 0 || cost->target != 0)
+	while (cost->idx != 0 && cost->target != 0)
 	{
 		if ((cost->idx) > 0 && cost->target > 0)
 		{
@@ -38,13 +38,39 @@ static void	rr_ra_or_rb(t_stack_node **a, t_stack_node **b, t_stack_node *cost)
 	}
 }
 
+// /*
+// ** Helper function to rotate when both index and target are above the medians
+// */
+// static void	rr_ra_or_rb(t_stack_node **a, t_stack_node **b, 
+//							t_stack_node *cost)
+// {
+// 	while (cost->idx != 0 || cost->target != 0)
+// 	{
+// 		if ((cost->idx) > 0 && cost->target > 0)
+// 		{
+// 			rr(a, b);
+// 			cost->idx--;
+// 			cost->target--;
+// 		}
+// 		else if (cost->idx > 0)
+// 		{
+// 			ra(a);
+// 			cost->idx--;
+// 		}
+// 		else if (cost->target > 0)
+// 		{
+// 			rb(b);
+// 			cost->target--;
+// 		}
+// 	}
+// }
 /*
 ** Helper function to rotate when both index and target are below the medians
 */
 static void	rrr_rra_or_rrb(t_stack_node **a, t_stack_node **b,
 		t_stack_node *cost)
 {
-	while (cost->idx != 0 || cost->target != 0)
+	while (cost->idx != 0 && cost->target != 0)
 	{
 		if ((cost->idx) > 0 && cost->target > 0)
 		{
@@ -65,12 +91,37 @@ static void	rrr_rra_or_rrb(t_stack_node **a, t_stack_node **b,
 	}
 }
 
+// /*
+// ** Helper function to rotate when both index and target are below the medians
+// */
+// static void	rrr_rra_or_rrb(t_stack_node **a, t_stack_node **b,
+// 		t_stack_node *cost)
+// {
+// 	while (cost->idx != 0 || cost->target != 0)
+// 	{
+// 		if ((cost->idx) > 0 && cost->target > 0)
+// 		{
+// 			rrr(a, b);
+// 			cost->idx--;
+// 			cost->target--;
+// 		}
+// 		else if (cost->idx > 0)
+// 		{
+// 			rra(a);
+// 			cost->idx--;
+// 		}
+// 		else if (cost->target > 0)
+// 		{
+// 			rrb(b);
+// 			cost->target--;
+// 		}
+// 	}
+// }
 /*
-** Helper function to rotate when  index is above the median and target is 
+** Helper function to rotate when  index is above the median and target is
 ** below the medians
 */
-static void	ra_and_rrb(t_stack_node **a, t_stack_node **b,
-		t_stack_node *cost)
+static void	ra_and_rrb(t_stack_node **a, t_stack_node **b, t_stack_node *cost)
 {
 	while (cost->idx != 0 || cost->target != 0)
 	{
@@ -88,11 +139,10 @@ static void	ra_and_rrb(t_stack_node **a, t_stack_node **b,
 }
 
 /*
-** Helper function to rotate when  index is below the median and target is 
+** Helper function to rotate when  index is below the median and target is
 ** above the medians
 */
-static void	rra_and_rb(t_stack_node **a, t_stack_node **b,
-		t_stack_node *cost)
+static void	rra_and_rb(t_stack_node **a, t_stack_node **b, t_stack_node *cost)
 {
 	while (cost->idx != 0 || cost->target != 0)
 	{
@@ -142,6 +192,3 @@ void	rotate_stack_anb(t_stack_node **a, t_stack_node **b, int size_a,
 		rra_and_rb(a, b, cost);
 	}
 }
-// check which node is to be be rotated and by who much upward or downward
-// check what kind of rotation needs to be used rr, rrr, ra, rb, rra, rrb
-// check the cost first and find the rotation and

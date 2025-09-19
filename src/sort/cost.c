@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   cost1.c                                            :+:      :+:    :+:   */
+/*   cost.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 13:22:36 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/19 10:13:44 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/19 10:56:34 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,33 +64,32 @@ void	target_node(t_stack_node **a, t_stack_node *b)
 /*
 ** Helper function to reduce the number of lines of the cal_cost
 */
-static void	sub_calc_cost(t_stack_node *node, int size_a, int size_b)
+static int	sub_calc_cost(int idx_a, int idx_b, int size_a, int size_b)
 {
-	int	median_a;
-	int	median_b;
+	int	cost;
+	int	cost_a;
+	int	cost_b;
 
-	median_a = (size_a + 1) / 2;
-	median_b = (size_b + 1) / 2;
-	if (node->idx <= median_a && node->target <= median_b)
+	cost = 0;
+	if (idx_a <= size_a / 2)
+		cost_a = idx_a;
+	else
+		cost_a = size_a - idx_a;
+	if (idx_b <= size_b / 2)
+		cost_b = idx_b;
+	else
+		cost_b = size_b - idx_b;
+	if ((idx_a <= size_a / 2 && idx_b <= size_b / 2) || (idx_a > size_a / 2
+			&& idx_b > size_b / 2))
 	{
-		if (node->idx < node->target)
-			node->cost = node->idx + (node->target - node->idx);
+		if (cost_a > cost_b)
+			cost = cost_a;
 		else
-			node->cost = node->idx + (node->idx - node->target);
+			cost = cost_b;
 	}
-	else if (node->idx > median_a && node->target > median_b)
-	{
-		if (node->idx < node->target)
-			node->cost = (size_a - node->idx) + ((size_b - node->target)
-					- (size_a - node->idx));
-		else
-			node->cost = (size_a - node->idx) + ((size_a - node->idx) - (size_b
-						- node->target));
-	}
-	else if (node->idx <= median_a && node->target > median_b)
-		node->cost = node->idx + (size_b - node->target);
-	else if (node->idx > median_a && node->target <= median_b)
-		node->cost = (size_a - node->idx) + node->target;
+	else
+		cost = cost_a + cost_b;
+	return (cost);
 }
 
 /*
@@ -106,8 +105,58 @@ void	calc_cost(t_stack_node *a, int size_a, int size_b)
 	node = a;
 	while (node != NULL)
 	{
-		node->cost = 0;
-		sub_calc_cost(node, size_a, size_b);
+		node->cost = sub_calc_cost(node->idx, node->target, size_a, size_b);
 		node = node->nxt;
 	}
 }
+
+// /*
+// ** Helper function to reduce the number of lines of the cal_cost
+// */
+// static void	sub_calc_cost(t_stack_node *node, int size_a, int size_b)
+// {
+// 	int	median_a;
+// 	int	median_b;
+
+// 	median_a = (size_a + 1) / 2;
+// 	median_b = (size_b + 1) / 2;
+// 	if (node->idx <= median_a && node->target <= median_b)
+// 	{
+// 		if (node->idx < node->target)
+// 			node->cost = node->idx + (node->target - node->idx);
+// 		else
+// 			node->cost = node->idx + (node->idx - node->target);
+// 	}
+// 	else if (node->idx > median_a && node->target > median_b)
+// 	{
+// 		if (node->idx < node->target)
+// 			node->cost = (size_a - node->idx) + ((size_b - node->target)
+// 					- (size_a - node->idx));
+// 		else
+// 			node->cost = (size_a - node->idx) + ((size_a - node->idx) - (size_b
+// 						- node->target));
+// 	}
+// 	else if (node->idx <= median_a && node->target > median_b)
+// 		node->cost = node->idx + (size_b - node->target);
+// 	else if (node->idx > median_a && node->target <= median_b)
+// 		node->cost = (size_a - node->idx) + node->target;
+// }
+
+// /*
+// ** Utility function for the calculation of the cost for the push of a node in
+// ** the linked list.
+// ** Set the target node for each node.
+// ** Find cost = cost_own_stack + cost_neighbor_stack
+// */
+// void	calc_cost(t_stack_node *a, int size_a, int size_b)
+// {
+// 	t_stack_node	*node;
+
+// 	node = a;
+// 	while (node != NULL)
+// 	{
+// 		node->cost = 0;
+// 		sub_calc_cost(node, size_a, size_b);
+// 		node = node->nxt;
+// 	}
+// }
