@@ -19,9 +19,11 @@ BOBJ	=	$(BSRC:.c=.o)
 # User-defined library
 LIBFT = lib/libft/libft.a
 PRINTF	=	lib/ft_printf/libftprintf.a
+GETNXTLINE	=	lib/getnextline/getnextline.a
 # Directories in which the files are present
 LIBFT_DIR	=	lib/libft
 PRINTF_DIR	=	lib/ft_printf
+GETNXTLINE_DIR	=	lib/getnextline
 # Default rule
 all: $(NAME)
 # Linking the object files into the final executable
@@ -36,18 +38,23 @@ $(PRINTF):
 # Bonus rule
 bonus:	all	$(BNAME)
 # Linking the object files into the final executable
-$(BNAME):	$(BOBJ)	$(PRINTF)	$(LIBFT)
-	$(CC)	$(CFLAGS)	-o	$(BNAME)	$(BOBJ)	$(LIBFT)	$(PRINTF)
+$(BNAME):	$(BOBJ)	$(PRINTF)	$(LIBFT)	$(GETNXTLINE)
+	$(CC)	$(CFLAGS)	-o	$(BNAME)	$(BOBJ)	$(LIBFT)	$(PRINTF)	$(GETNXTLINE)
+# Generating user-defined libftprintf library
+$(GETNXTLINE):
+	make	-C	$(GETNXTLINE_DIR)
 # Clean object files
 clean:
 	make	-C	$(LIBFT_DIR)	clean
 	make	-C	$(PRINTF_DIR) clean
+	make	-C	$(GETNXTLINE_DIR)	clean
 	rm	-f	$(OBJ)
 	rm	-f	$(BOBJ)
 # Clean everything (objects + executable)
 fclean: clean
 	make	-C	$(LIBFT_DIR)	fclean
 	make	-C	$(PRINTF_DIR)	fclean
+	make	-C	$(GETNXTLINE_DIR)	fclean
 	rm	-f	$(NAME)
 	rm	-f	$(BNAME)
 # Rebuild everything
