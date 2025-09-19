@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/17 13:22:36 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/19 10:56:34 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/19 13:44:36 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,45 @@ void	init_target(t_stack_node **a)
 	}
 }
 
+// /*
+// ** Utility function to find the target node index inisde stack B
+// ** Go through every node in A.
+// ** Look for the smallest nb->nbr that is > na->nbr.
+// ** If none is bigger, choose the maximum element in B.
+// */
+// void	target_node(t_stack_node **a, t_stack_node *b)
+// {
+// 	t_stack_node	*nodea;
+// 	t_stack_node	*nodeb;
+// 	t_stack_node	*best;
+
+// 	init_target(a);
+// 	nodea = (*a);
+// 	while (nodea != NULL)
+// 	{
+// 		best = NULL;
+// 		nodeb = b;
+// 		while (nodeb != NULL)
+// 		{
+// 			if (nodeb->nbr > nodea->nbr)
+// 			{
+// 				if (!best || nodeb->nbr < best->nbr)
+// 					best = nodeb;
+// 			}
+// 			nodeb = nodeb->nxt;
+// 		}
+// 		if (!best)
+// 			best = biggest_node(b);
+// 		nodea->target = best->idx;
+// 		nodea = nodea->nxt;
+// 	}
+// }
+
 /*
 ** Utility function to find the target node index inisde stack B
 ** Go through every node in A.
-** Look for the smallest nb->nbr that is > na->nbr.
-** If none is bigger, choose the maximum element in B.
+** Look for the largest nb->nbr that is < na->nbr.
+** If none is smaller, choose the minimum element in B.
 */
 void	target_node(t_stack_node **a, t_stack_node *b)
 {
@@ -47,15 +81,15 @@ void	target_node(t_stack_node **a, t_stack_node *b)
 		nodeb = b;
 		while (nodeb != NULL)
 		{
-			if (nodeb->nbr > nodea->nbr)
+			if (nodeb->nbr < nodea->nbr)
 			{
-				if (!best || nodeb->nbr < best->nbr)
+				if (!best || nodeb->nbr > best->nbr)
 					best = nodeb;
 			}
 			nodeb = nodeb->nxt;
 		}
 		if (!best)
-			best = biggest_node(b);
+			best = smallest_node(b);
 		nodea->target = best->idx;
 		nodea = nodea->nxt;
 	}
