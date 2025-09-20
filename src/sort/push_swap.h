@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:01:10 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/20 00:14:50 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/20 12:48:33 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ void					node_info(int nbr, int idx, t_stack_node **nxt,
 void					create_list1(char *argv, t_stack_node **a);
 void					create_list2(char **argv, t_stack_node **a);
 void					print_linked_list(t_stack_node *node);
+int						check_ascend(t_stack_node *a);
 /*
 ** The operations at disposal for sorting the numbers in stack a
 */

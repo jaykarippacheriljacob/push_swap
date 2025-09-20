@@ -6,7 +6,7 @@
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 11:00:44 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/20 01:34:05 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/20 12:49:23 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,8 @@ int	main(int argc, char *argv[])
 	parsing(argc, argv, &a);
 	if (!a)
 		return (1);
-	sort(&a);
+	if (!check_ascend(a))
+		sort(&a);
 	del_list(&a);
 	return (0);
 }

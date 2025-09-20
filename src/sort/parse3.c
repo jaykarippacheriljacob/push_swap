@@ -1,16 +1,39 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils3.c                                           :+:      :+:    :+:   */
+/*   parse3.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: jkarippa <jkarippa@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/15 20:15:09 by jkarippa          #+#    #+#             */
-/*   Updated: 2025/09/15 21:06:47 by jkarippa         ###   ########.fr       */
+/*   Updated: 2025/09/20 12:47:49 by jkarippa         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+/*
+** Utility function to check if the Stack A is ascending or not
+** The function returns 1 if it passes or 0 if it fails
+*/
+int	check_ascend(t_stack_node *a)
+{
+	t_stack_node	*node;
+	int				prev_nbr;
+
+	node = a;
+	if (!node)
+		return (0);
+	prev_nbr = node->nbr;
+	while (node->nxt)
+	{
+		if (node->nbr < prev_nbr)
+			return (0);
+		prev_nbr = node->nbr;
+		node = node->nxt;
+	}
+	return (1);
+}
 
 /*
 ** Utility function to create a linked list if the arguments are passed as
